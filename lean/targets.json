@@ -24,6 +24,30 @@
           "value": "这个等式检验有向图多面体的面不等式经提升后，能否完整刻画具有确定因果顺序的单输出相关。"
         }
       },
+      "review": {
+        "boundary_cases": "The two-party case is included. The upper-coordinate implication is vacuous at n = 2, while lower-coordinate facets remain available and are used by the counterexample.",
+        "correspondence": {
+          "conclusion": "The question asks for the equality of the two sets of correlations for every natural number n at least two.",
+          "correspondence": "Definition 1 and §3.1 identify each conditional law with its output-zero probabilities. Definition 7 gives the shared receiver-indexed mixture. Definitions 9 and 13 give the graph inequalities. Section 2.1 gives the criterion for a facet, and Eqs. (61)–(63) produce the signed inequalities on the two slices in literallyWeak.",
+          "definitions": "Arc n is the no-self-loop ordered-pair subtype. Behavior n has two Boolean input slices. causal uses a normalized receiver-first weight and input-independent k. literallyWeak uses every valid codimension-one graph inequality and every independent sign choice.",
+          "hypotheses": "The only global parameter restriction is n ≥ 2. Graph coordinate upper bounds appear when n ≥ 3, as in Definition 13. Every probability entry lies in [0,1].",
+          "reviewer": "site-review-H7VAN7byQpTx1s_uQb67haqMJmO-R7sXbOJ5m-aB2kw",
+          "scope": "The target follows the displayed definition, which includes signed lifts of coordinate lower facets. The ensuing discussion on pp. 24–25 and Lemma 3 describe kefalopoda inequalities and use nontrivial nonnegative graph normals. The formal disproof applies to the displayed definition.",
+          "source_statement": "Graphical Tests of Causality, arXiv:2511.22552v1, §6, printed p. 28, first open question. The definition of U is the displayed Eq. (63) of Definition 14 on p. 24."
+        },
+        "dependencies": "The paper source is arXiv:2511.22552v1. The target definitions are adapted from TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "Finite sender and receiver labels are Fin n with unequal coordinates, inputs are Bool, and all probabilities and facet coefficients are real numbers.",
+        "evidence": {
+          "audit_sha256": "67ea7fada0e23555aec918494246678b08452a7f21351ec2c78919776e3bad83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b8ee570d74391aef31e31a028cd20bdd7a241420ad00a51e0347673c721b90a"
+        },
+        "nonvacuity": "The frozen target has concrete behaviors and the upstream declaration constructs a causal single-arc behavior that violates one signed lower-facet lift.",
+        "preparer": "site-publication-052cd545b52231ecfc57f825687dcf2d6aea140f",
+        "reviewer": "site-review-H7VAN7byQpTx1s_uQb67haqMJmO-R7sXbOJ5m-aB2kw",
+        "source_sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785",
+        "target_digest": "f398d55b453600859ff4023bebb99f757f557107028dfa507f2c4484b836f47b"
+      },
       "source": {
         "authors": [
           "Ämin Baumeler",
@@ -36,7 +60,7 @@
         "revision": "052cd545b52231ecfc57f825687dcf2d6aea140f",
         "sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f398d55b453600859ff4023bebb99f757f557107028dfa507f2c4484b836f47b"
     }
   }

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\ge 2$, does the polytope $\\mathcal P_n^{\\mathrm{causal}}$ of single-output correlations with definite causal order equal the weakly causal polytope $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}=U(\\widetilde Q_n^{\\mathrm{src}})$ from Definition 14?",
+      "id": "open-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → causal n = literallyWeak n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E=\\{(s,r)\\in[n]^2:s\\ne r\\}$, with $[n]=\\{0,\\ldots,n-1\\}$ and $n\\ge 2$. The sender–receiver label $(s,r)$ is public. The sender gets the input bit $x$, and only the receiver outputs a bit. A correlation is a real table $p^x_e=p(0\\mid s,r,x)\\in[0,1]$ for $x\\in\\{0,1\\}$ and $e=(s,r)\\in E$.",
+      "id": "single-output-domain",
+      "lean_fragment": "abbrev BaumelerCorrelationLift.Arc (n : ℕ) := {e : Fin n × Fin n // e.1 ≠ e.2}\n\nopen BaumelerCorrelationLift\n\n/-- The probability of output zero for each input and arc. -/\nabbrev BaumelerCorrelationLift.Behavior (n : ℕ) := Bool → Arc n → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A correlation is a real table $p^x_e=p(0\\mid s,r,x)\\in[0,1]$ for $x\\in\\{0,1\\}$ and $e=(s,r)\\in E$. The probability of output 1 is $1-p^x_e$.",
+      "id": "probability-box",
+      "lean_fragment": "def BaumelerCorrelationLift.ProbabilityBox {n : ℕ} (p : Behavior n) : Prop :=\n  ∀ x e, p x e ∈ Set.Icc 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Definition 7, $\\mathcal P_n^{\\mathrm{causal}}$ consists of the tables admitting\n$$p^x_{(s,r)}=\\lambda_r k_{(s,r)}+(1-\\lambda_r)\\ell^x_{(s,r)},$$\nwhere $\\lambda_r\\ge 0$, $\\sum_r\\lambda_r=1$, and all entries of $k$ and $\\ell$ lie in $[0,1]$. The weight $\\lambda_r$ is the probability that receiver $r$ is first, shared by all arcs with that receiver and both inputs. The table $k$ is independent of $x$.",
+      "id": "causal-decomposition",
+      "lean_fragment": "def BaumelerCorrelationLift.causal (n : ℕ) : Set (Behavior n) :=\n  {p | ProbabilityBox p ∧\n    ∃ (weight : Fin n → ℝ) (k : Arc n → ℝ) (l : Behavior n),\n      (∀ r, 0 ≤ weight r) ∧ (∑ r, weight r) = 1 ∧\n      (∀ e, k e ∈ Set.Icc 0 1) ∧ ProbabilityBox l ∧\n      ∀ x e, p x e = weight e.val.2 * k e + (1 - weight e.val.2) * l x e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph polytope $\\widetilde Q_n^{\\mathrm{src}}$ of Definition 13 consists of $y\\in\\mathbb R^E$ satisfying $0\\le y_e$ for every $e$, $y_e\\le 1$ for every $e$ when $n\\ge 3$, and $\\sum_{r\\in[n]}y_{(f(r),r)}\\le n-1$ for every fixed-point-free $f:[n]\\to[n]$.",
+      "id": "source-polytope",
+      "lean_fragment": "def BaumelerCorrelationLift.kefalopodaPolytope (n : ℕ) : Set (Arc n → ℝ) :=\n  {x | (∀ e, 0 ≤ x e) ∧ (3 ≤ n → ∀ e, x e ≤ 1) ∧\n    ∀ (f : Fin n → Fin n) (hf : ∀ i, f i ≠ i), ∑ i, x ⟨(f i, i), hf i⟩ ≤ (n : ℝ) - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A facet inequality $w\\cdot y\\le c$ has $w\\ne 0$, is valid throughout that polytope, and has a nonempty equality face of affine dimension $|E|-1$.",
+      "id": "graph-facets",
+      "lean_fragment": "def BaumelerCorrelationLift.IsGraphFacet {n : ℕ} (w : Arc n → ℝ) (c : ℝ) : Prop :=\n  w ≠ 0 ∧\n    (∀ y ∈ kefalopodaPolytope n, ∑ e, w e * y e ≤ c) ∧\n    let tight := {y ∈ kefalopodaPolytope n | ∑ e, w e * y e = c}\n    tight.Nonempty ∧ Module.finrank ℝ (affineSpan ℝ tight).direction + 1 = Fintype.card (Arc n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Definition 14, $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}$ consists of the tables in the probability box satisfying\n$$\\sum_{e\\in E}\\phi_e w_e(p^0_e-p^1_e)\\le c$$",
+      "id": "facet-lift",
+      "lean_fragment": "def BaumelerCorrelationLift.literallyWeak (n : ℕ) : Set (Behavior n) :=\n  {p | ProbabilityBox p ∧\n    ∀ (w : Arc n → ℝ) (c : ℝ), IsGraphFacet w c →\n      ∀ (φ : Arc n → ℝ), (∀ e, φ e = -1 ∨ φ e = 1) →\n        ∑ e, φ e * w e * (p false e - p true e) ≤ c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such facet inequality $(w,c)$ and every independent choice $\\phi\\in\\{-1,+1\\}^E$. This includes the lifts of the coordinate lower facets $-y_e\\le 0$.",
+      "id": "all-facets-and-signs",
+      "lean_fragment": "∀ (φ : Arc n → ℝ), (∀ e, φ e = -1 ∨ φ e = 1) →\n        ∑ e, φ e * w e * (p false e - p true e) ≤ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-052cd545b52231ecfc57f825687dcf2d6aea140f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the equality for every n ≥ 2 under the displayed definition. A two-party causal behavior separates the sets because the signed lift of a coordinate lower facet forces its input difference to vanish.",
+      "credit": "Baumeler, Tselentis and Wolf pose the Section 6 equality. The fixed TrureTuring declaration supplies a machine-checked two-party counterexample for the displayed lift.",
+      "motivation": "The question tests whether every graph-facet inequality lifted with all independent signs exactly characterizes single-output correlations compatible with definite causal order.",
+      "statement": "For every $n\\ge 2$, does the polytope $\\mathcal P_n^{\\mathrm{causal}}$ of single-output correlations with definite causal order equal the weakly causal polytope $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}=U(\\widetilde Q_n^{\\mathrm{src}})$ from Definition 14? The lift uses the quantifier over every facet-defining inequality as displayed in Eq. (63).",
+      "title": "Baumeler–Tselentis–Wolf’s weak versus definite causal correlations under Definition 14"
+    },
+    "zh": {
+      "contribution": "冻结命题采用式 (63) 并对所有 n ≥ 2 断言等式。两方反例满足确定因果分解，但其输入差违反坐标下界面的符号提升。",
+      "credit": "Baumeler、Tselentis 和 Wolf 在第 6 节提出等式。固定 TrureTuring 声明给出显示提升在两方情形下的机器核验反例。",
+      "motivation": "该问题检验对有向图多面体的全部面不等式施加独立符号提升后，是否恰好刻画单输出确定因果相关。",
+      "statement": "对每个 $n\\ge 2$，具有确定因果顺序的单输出相关多面体 $\\mathcal P_n^{\\mathrm{causal}}$ 是否等于定义 14 给出的弱因果相关多面体 $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}=U(\\widetilde Q_n^{\\mathrm{src}})$？提升采用式 (63) 对所有刻画面的不等式的量化。",
+      "title": "Baumeler–Tselentis–Wolf 的开放问题：定义 14 下的弱因果相关与确定因果相关"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080818-BA8D-BaumelerTselentisWolfCorrelationLift",
+  "review_scope": {
+    "boundary_cases": "The two-party case is included. The upper-coordinate implication is vacuous at n = 2, while lower-coordinate facets remain available and are used by the counterexample.",
+    "correspondence": {
+      "conclusion": "The question asks for the equality of the two sets of correlations for every natural number n at least two.",
+      "correspondence": "Definition 1 and §3.1 identify each conditional law with its output-zero probabilities. Definition 7 gives the shared receiver-indexed mixture. Definitions 9 and 13 give the graph inequalities. Section 2.1 gives the criterion for a facet, and Eqs. (61)–(63) produce the signed inequalities on the two slices in literallyWeak.",
+      "definitions": "Arc n is the no-self-loop ordered-pair subtype. Behavior n has two Boolean input slices. causal uses a normalized receiver-first weight and input-independent k. literallyWeak uses every valid codimension-one graph inequality and every independent sign choice.",
+      "hypotheses": "The only global parameter restriction is n ≥ 2. Graph coordinate upper bounds appear when n ≥ 3, as in Definition 13. Every probability entry lies in [0,1].",
+      "reviewer": "site-review-H7VAN7byQpTx1s_uQb67haqMJmO-R7sXbOJ5m-aB2kw",
+      "scope": "The target follows the displayed definition, which includes signed lifts of coordinate lower facets. The ensuing discussion on pp. 24–25 and Lemma 3 describe kefalopoda inequalities and use nontrivial nonnegative graph normals. The formal disproof applies to the displayed definition.",
+      "source_statement": "Graphical Tests of Causality, arXiv:2511.22552v1, §6, printed p. 28, first open question. The definition of U is the displayed Eq. (63) of Definition 14 on p. 24."
+    },
+    "dependencies": "The paper source is arXiv:2511.22552v1. The target definitions are adapted from TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "Finite sender and receiver labels are Fin n with unequal coordinates, inputs are Bool, and all probabilities and facet coefficients are real numbers.",
+    "nonvacuity": "The frozen target has concrete behaviors and the upstream declaration constructs a causal single-arc behavior that violates one signed lower-facet lift.",
+    "preparer": "site-publication-052cd545b52231ecfc57f825687dcf2d6aea140f",
+    "reviewer": "site-review-H7VAN7byQpTx1s_uQb67haqMJmO-R7sXbOJ5m-aB2kw",
+    "source_sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785",
+    "target_digest": "f398d55b453600859ff4023bebb99f757f557107028dfa507f2c4484b836f47b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ämin Baumeler",
+      "Eleftherios-Ermis Tselentis",
+      "Stefan Wolf"
+    ],
+    "locator": "§6, p. 28, first open question in the paragraph beginning “The present research raises a series of immediate open problems.”",
+    "path": "README.md",
+    "prior_credit": "Baumeler, Tselentis and Wolf pose the equality in §6 of arXiv v1. The cited TrureTuring declaration supplies a two-party counterexample for the displayed all-facet lift in Definition 14.",
+    "revision": "052cd545b52231ecfc57f825687dcf2d6aea140f",
+    "sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785"
+  },
+  "source_digest": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785",
+  "sources": {
+    "README.md": {
+      "sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Copyright 2026 The Omega Institute\n   SPDX-License-Identifier: Apache-2.0\n   Definitions adapted from TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22. -/\n\nopen Finset\n\n/-- A publicly labelled ordered sender–receiver pair. -/\nabbrev BaumelerCorrelationLift.Arc (n : ℕ) := {e : Fin n × Fin n // e.1 ≠ e.2}\n\nopen BaumelerCorrelationLift\n\n/-- The probability of output zero for each input and arc. -/\nabbrev BaumelerCorrelationLift.Behavior (n : ℕ) := Bool → Arc n → ℝ\n\ndef BaumelerCorrelationLift.ProbabilityBox {n : ℕ} (p : Behavior n) : Prop :=\n  ∀ x e, p x e ∈ Set.Icc 0 1\n\n/-- The definite-causal polytope of Definition 7, Eq. (37). -/\ndef BaumelerCorrelationLift.causal (n : ℕ) : Set (Behavior n) :=\n  {p | ProbabilityBox p ∧\n    ∃ (weight : Fin n → ℝ) (k : Arc n → ℝ) (l : Behavior n),\n      (∀ r, 0 ≤ weight r) ∧ (∑ r, weight r) = 1 ∧\n      (∀ e, k e ∈ Set.Icc 0 1) ∧ ProbabilityBox l ∧\n      ∀ x e, p x e = weight e.val.2 * k e + (1 - weight e.val.2) * l x e}\n\n/-- The weak source-digraph polytope of Definition 13, Eqs. (58)–(60). -/\ndef BaumelerCorrelationLift.kefalopodaPolytope (n : ℕ) : Set (Arc n → ℝ) :=\n  {x | (∀ e, 0 ≤ x e) ∧ (3 ≤ n → ∀ e, x e ≤ 1) ∧\n    ∀ (f : Fin n → Fin n) (hf : ∀ i, f i ≠ i), ∑ i, x ⟨(f i, i), hf i⟩ ≤ (n : ℝ) - 1}\n\n/-- A supporting graph inequality with a nonempty tight face of codimension one. -/\ndef BaumelerCorrelationLift.IsGraphFacet {n : ℕ} (w : Arc n → ℝ) (c : ℝ) : Prop :=\n  w ≠ 0 ∧\n    (∀ y ∈ kefalopodaPolytope n, ∑ e, w e * y e ≤ c) ∧\n    let tight := {y ∈ kefalopodaPolytope n | ∑ e, w e * y e = c}\n    tight.Nonempty ∧ Module.finrank ℝ (affineSpan ℝ tight).direction + 1 = Fintype.card (Arc n)\n\n/-- The lift in Definition 14, Eqs. (61)–(63), using every graph facet. -/\ndef BaumelerCorrelationLift.literallyWeak (n : ℕ) : Set (Behavior n) :=\n  {p | ProbabilityBox p ∧\n    ∀ (w : Arc n → ℝ) (c : ℝ), IsGraphFacet w c →\n      ∀ (φ : Arc n → ℝ), (∀ e, φ e = -1 ∨ φ e = 1) →\n        ∑ e, φ e * w e * (p false e - p true e) ≤ c}\n\n/-- The equality asked in Section 6 of Graphical Tests of Causality. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → causal n = literallyWeak n\n",
+    "state": "preparing",
+    "target_digest": "f398d55b453600859ff4023bebb99f757f557107028dfa507f2c4484b836f47b"
+  },
+  "target_id": "proposition"
+}
