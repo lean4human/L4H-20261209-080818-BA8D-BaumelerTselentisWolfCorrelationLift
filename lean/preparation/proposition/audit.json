@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible case n = 2 is included, which is exactly the case used by the pinned counterexample.",
+      "clause": "open-question",
+      "conclusion": "The registered statement is the equality of the two sets for every admissible n. Section 6 poses precisely this equality using the named polytopes.",
+      "definitions": "The two set-valued constructions are the named causal and literallyWeak sets defined in the same target file with the displayed probability coordinates.",
+      "dependencies": "The source location is Section 6 page 28 and the definitions cited in pages 7, 16 and 24 of arXiv:2511.22552v1.",
+      "hypotheses": "No extra finiteness or graph hypothesis is introduced beyond the paper’s n-party single-output scenario and n ≥ 2 condition.",
+      "nonvacuity": "At n = 2 both sets contain the zero probability table. The directional counterexample distinguishes them by testing an allowed signaling table.",
+      "quantifiers": "The Lean proposition quantifies over every natural n and restricts exactly to 2 ≤ n, preserving the paper’s universal scope and inclusive lower endpoint.",
+      "scope_and_credit": "Baumeler, Tselentis and Wolf are credited with posing the equality, while the formal disproof is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtype removes self-loops and remains nonempty at n = 2, while the two input coordinates are represented by false and true.",
+      "clause": "single-output-domain",
+      "conclusion": "The finite table stores one coordinate per distinct ordered pair and sender input. Since the receiver has a binary output, the probability of output one is its complement.",
+      "definitions": "Arc n is the subtype of Fin n × Fin n with unequal coordinates, and Behavior n is Bool indexed by that arc type.",
+      "dependencies": "The scenario is Definition 1 on p. 7 and the coordinate representation is §3.1 on the same page. The target indexes them with Fin, Subtype and Bool.",
+      "hypotheses": "The sender and receiver labels are public and the sender input is Boolean, exactly as Definition 1 specifies for the single-output setting.",
+      "nonvacuity": "The constant-zero behavior and the single-arc behavior used in the disproof are valid elements of the probability box.",
+      "quantifiers": "Every ordered pair of distinct parties is represented and both Boolean input values are available for each arc.",
+      "scope_and_credit": "This clause records the scenario from Definition 1 and attributes the underlying setup to all three paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed interval includes zero and one, so deterministic conditional laws, including the two-party witness, remain available.",
+      "clause": "probability-box",
+      "conclusion": "ProbabilityBox represents [0,1] to the power 2d for d = n(n−1), including all trivial bounds from Eqs. (61) and (62).",
+      "definitions": "The two interval bounds define the output-zero coordinate, and complementing it gives a nonnegative output-one coordinate with total probability one.",
+      "dependencies": "Definition 1 and §3.1 give the geometric coordinates. Definition 14 supplies the same coordinate box for the weak set.",
+      "hypotheses": "The receiver has two outcomes and conditional probabilities may be chosen independently at each label and input before causal constraints are applied.",
+      "nonvacuity": "The constant tables with probability zero, one half, or one are all allowed by the probability bounds.",
+      "quantifiers": "The interval restriction holds for every Boolean input value and every ordered sender–receiver pair in the arc type.",
+      "scope_and_credit": "This encoding follows the probability representation of Baumeler, Tselentis and Wolf for their single-output scenario.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero receiver weights are allowed, and a receiver-first weight of one removes the input-dependent contribution on every incoming arc.",
+      "clause": "causal-decomposition",
+      "conclusion": "The target defines exactly the definite-causal set whose equality with the lifted weak set is under review.",
+      "definitions": "The equation uses weight e.val.2 for receiver r, an input-independent k, and an input-indexed l, matching pfirst, p0 and p1 in Eq. (37).",
+      "dependencies": "The decomposition is Definition 7 and Eq. (37) on printed page 16, with probabilities interpreted as output-zero entries.",
+      "hypotheses": "Weights are nonnegative and normalized to sum to one, while k and l satisfy the stated probability-box bounds.",
+      "nonvacuity": "At n = 2, assigning weight one to party zero and using a single outgoing signaling arc gives the witness used by the upstream result.",
+      "quantifiers": "The existential weight, k and l data are shared across all inputs and arcs, with the weight indexed only by the receiver coordinate.",
+      "scope_and_credit": "The paper authors receive credit for the causal model, and the fixed target adapts only the notation needed for Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the upper-coordinate implication is vacuous, while the lower coordinate facets and the two-cycle sum remain present.",
+      "clause": "source-polytope",
+      "conclusion": "The target retains all three half-space families of Definition 13, with real right-hand side n−1 and source-to-receiver ordering in the kefalopoda sum.",
+      "definitions": "Definition 9 gives one arc (f(r),r) for each receiver r. The arcs have distinct receivers, so the adjacency-vector dot product in Eq. (60) equals the Lean sum over r.",
+      "dependencies": "The predecessor function is from Definition 9 and Eq. (40) on p. 17. Definition 13 supplies the inequality families on p. 24.",
+      "hypotheses": "The graph vectors are real-valued and the fixed-point-free condition is carried as an explicit proof argument for each function.",
+      "nonvacuity": "The zero vector and every coordinate unit vector lie in the graph polytope for n ≥ 2, providing full-dimensional witnesses used by the upstream facet proof.",
+      "quantifiers": "All arcs receive lower bounds, upper bounds are conditional on 3 ≤ n, and every fixed-point-free function contributes one sum inequality.",
+      "scope_and_credit": "The source-polytope definition is attributed to the paper authors, with the target’s formal facet predicate fixed by the cited upstream development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the graph polytope is a triangle. For the lower bound on one arc, the origin and the opposite arc unit vector span the tight edge.",
+      "clause": "graph-facets",
+      "conclusion": "A nonzero supporting inequality belongs to H(Q) exactly when its nonempty tight face has affine dimension |E|−1, as required in §2.1.",
+      "definitions": "The direction of the affine span of the tight set has finrank equal to its affine dimension. Adding one to this dimension expresses codimension one.",
+      "dependencies": "Section 2.1 on p. 6 supplies the affine dimension convention. Definition 13 supplies the valid bounds and graph coordinates for this test.",
+      "hypotheses": "Zero and all unit vectors lie in the graph polytope for n ≥ 2 because any fixed-point-free sum on a unit vector is at most one. They ensure full affine dimension.",
+      "nonvacuity": "For each arc, the origin and unit vectors for every other arc affinely span the hyperplane where that arc coordinate vanishes. This gives a lower-coordinate facet.",
+      "quantifiers": "Every real coefficient vector and right-hand side can be tested. Validity requires the bound at every point of the graph polytope.",
+      "scope_and_credit": "The facet convention and graph polytope are from the paper. The explicit Lean predicate follows the pinned TrureTuring definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower-coordinate facet −yₑ ≤ 0 is retained at n = 2 and its sign choice can impose a condition on a single arc difference.",
+      "clause": "facet-lift",
+      "conclusion": "The definition is the literal all-facet lift displayed in Eq. (63), including facets with negative coordinate normals.",
+      "definitions": "The finite sum is φ e times w e times the difference between the two output-zero probabilities, exactly the coordinate form of (φw, −φw).",
+      "dependencies": "Definition 14 and Eqs. (61)–(63) are on printed page 24, with the sign convention preserved in the target.",
+      "hypotheses": "ProbabilityBox supplies the trivial lower and upper inequalities from Eqs. (61) and (62), while IsGraphFacet supplies the graph-facet premise.",
+      "nonvacuity": "The zero table satisfies all lifted bounds since zero belongs to the graph polytope and every valid facet has c ≥ 0. The two-party signaling table violates a signed lower-facet lift.",
+      "quantifiers": "The lift ranges over every graph facet and every independent sign assignment on all arc coordinates, with the inequality required for every behavior in the set.",
+      "scope_and_credit": "The paper authors posed the lifted equality, and the fixed TrureTuring result supplies the machine-checked counterexample for this literal reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same lower-facet mechanism is available at the smallest allowed n and does not rely on upper coordinate bounds.",
+      "clause": "all-facets-and-signs",
+      "conclusion": "For the lower facet with w = −e_j and c = 0, choosing φ_j = −1 yields the failing bound 1 ≤ 0 for the pinned behavior.",
+      "definitions": "The disjunction φ e = −1 ∨ φ e = 1 is the Lean encoding of the finite sign cube and is applied before the finite sum.",
+      "dependencies": "The fixed declaration result at the pinned revision proves the negation after identifying the target claim by definitional unfolding.",
+      "hypotheses": "The facet pair (w,c) is valid on the graph polytope with a nonempty codimension-one tight face, and each sign is one of the two displayed values.",
+      "nonvacuity": "The upstream witness sets one input difference on a single outgoing arc and zeroes all other coordinates, so the violation is numerically explicit.",
+      "quantifiers": "The independent sign function can choose either −1 or +1 separately at every arc, matching φ ∈ {−1,+1}^E.",
+      "scope_and_credit": "Eqs. (61)–(63) are due to the three paper authors. The ensuing prose and the proof of Lemma 3 discuss nontrivial nonnegative normals. TrureTuring formalizes the counterexample to the displayed all-facet equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b8ee570d74391aef31e31a028cd20bdd7a241420ad00a51e0347673c721b90a",
+  "repository": "lean4human/L4H-20261209-080818-BA8D-BaumelerTselentisWolfCorrelationLift",
+  "reviewer_operation": "site-review-H7VAN7byQpTx1s_uQb67haqMJmO-R7sXbOJ5m-aB2kw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6, p. 28, poses the equality in general. The lower endpoint n = 2 comes from §2. Definition 1 and §3.1 give all conditional law coordinates. Definition 7 and Eq. (37) use a single normalized first-party distribution and two conditional kernels with the displayed input dependencies. Definition 9 gives the arcs in Eq. (60). Definition 13 gives the lower bounds, upper bounds for n ≥ 3 and the full fixed-point-free family. The origin and all coordinate unit vectors ensure full dimension, so §2.1 applies to the graph facet predicate. Equations (61)–(63) retain the probability box and every graph facet and sign vector. This includes the lower-coordinate graph facets. The prose after Definition 14 and the proof of Lemma 3 motivate signed kefalopoda inequalities and use nonnegative nontrivial normals, while the frozen statement specifies the displayed Eq. (63). The registered equality is credited to the paper authors. The later two-party formal disproof is credited to the fixed TrureTuring declaration.",
+  "source_digest": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785",
+  "target_id": "proposition"
+}
