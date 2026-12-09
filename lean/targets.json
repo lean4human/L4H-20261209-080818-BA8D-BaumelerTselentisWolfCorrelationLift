@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080818-BA8D-BaumelerTselentisWolfCorrelationLift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge 2$, does the polytope $\\mathcal P_n^{\\mathrm{causal}}$ of single-output correlations with definite causal order equal the weakly causal polytope $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}=U(\\widetilde Q_n^{\\mathrm{src}})$ from Definition 14? The lift uses the quantifier over every facet-defining inequality as displayed in Eq. (63).",
+          "title": "Baumeler–Tselentis–Wolf’s weak versus definite causal correlations under Definition 14",
+          "value": "The equality tests whether lifting facet inequalities of a digraph polytope suffices to recover single-output correlations with definite causal order."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 2$，具有确定因果顺序的单输出相关多面体 $\\mathcal P_n^{\\mathrm{causal}}$ 是否等于定义 14 给出的弱因果相关多面体 $\\widetilde{\\mathcal P}_n^{\\mathrm{causal}}=U(\\widetilde Q_n^{\\mathrm{src}})$？提升采用式 (63) 对所有刻画面的不等式的量化。",
+          "title": "Baumeler–Tselentis–Wolf 的开放问题：定义 14 下的弱因果相关与确定因果相关",
+          "value": "这个等式检验有向图多面体的面不等式经提升后，能否完整刻画具有确定因果顺序的单输出相关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ämin Baumeler",
+          "Eleftherios-Ermis Tselentis",
+          "Stefan Wolf"
+        ],
+        "locator": "§6, p. 28, first open question in the paragraph beginning “The present research raises a series of immediate open problems.”",
+        "path": "README.md",
+        "prior_credit": "Baumeler, Tselentis and Wolf pose the equality in §6 of arXiv v1. The cited TrureTuring declaration supplies a two-party counterexample for the displayed all-facet lift in Definition 14.",
+        "revision": "052cd545b52231ecfc57f825687dcf2d6aea140f",
+        "sha256": "e09bdacf3da8134fa084795416f0b71893db5e24bd7838b877aa7e71f4e97785"
+      },
+      "state": "preparing",
+      "target_digest": "f398d55b453600859ff4023bebb99f757f557107028dfa507f2c4484b836f47b"
+    }
+  }
 }
